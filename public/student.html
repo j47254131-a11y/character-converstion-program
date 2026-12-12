@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>학생용 - 인물과 대화하는 교실</title>
   <link rel="stylesheet" href="/style.css">
+
   <style>
     body {
       margin: 0;
@@ -15,7 +16,7 @@
     }
 
     .student-container {
-      max-width: 720px;
+      width: min(720px, 94%);
       margin: 40px auto;
       padding: 24px;
     }
@@ -43,12 +44,13 @@
       align-items: stretch;
     }
 
-    /* 방 코드 입력 칸 */
-    .room-form input#roomCodeInput {
+    /* 학생 방 코드 입력 칸 */
+    #roomCodeInput {
+      display: block;
       flex: 1;
       min-width: 0;
-      height: 68px;
-      box-sizing: border-box;
+      width: 100%;
+      height: 70px;
       padding: 12px;
       border: 2px solid #b8c5e5;
       border-radius: 12px;
@@ -59,21 +61,21 @@
       text-align: center;
       letter-spacing: 7px;
       text-transform: uppercase;
-      pointer-events: auto;
       cursor: text;
-      opacity: 1;
-      outline: none;
+      pointer-events: auto;
+      position: relative;
+      z-index: 1;
     }
 
-    .room-form input#roomCodeInput:focus {
+    #roomCodeInput:focus {
+      outline: 3px solid #dce5ff;
       border-color: #5269bd;
-      box-shadow: 0 0 0 4px rgba(82,105,189,0.15);
     }
 
-    .room-form input#roomCodeInput::placeholder {
+    #roomCodeInput::placeholder {
       color: #b8bfd0;
-      letter-spacing: 5px;
       font-size: 25px;
+      letter-spacing: 5px;
     }
 
     .primary-button {
@@ -131,8 +133,7 @@
         flex-direction: column;
       }
 
-      .room-form input#roomCodeInput {
-        width: 100%;
+      #roomCodeInput {
         height: 75px;
         font-size: 32px;
       }
@@ -158,6 +159,7 @@
       <p>선생님에게 받은 6자리 코드를 입력해 주세요.</p>
 
       <form id="joinRoomForm" class="room-form">
+
         <input
           type="text"
           id="roomCodeInput"
@@ -180,6 +182,7 @@
         >
           입장하기
         </button>
+
       </form>
 
       <p id="message" class="message" role="alert"></p>
@@ -187,6 +190,7 @@
       <section id="characterInfo" class="character-info">
         <h2 id="characterName"></h2>
         <p id="characterIntroduction"></p>
+
         <button
           type="button"
           id="startChatButton"
@@ -199,38 +203,13 @@
     </section>
 
     <div style="text-align:center;">
-      <a href="/index.html" class="secondary-link">← 첫 화면으로 돌아가기</a>
+      <a href="/index.html" class="secondary-link">
+        ← 첫 화면으로 돌아가기
+      </a>
     </div>
 
   </main>
 
-    <script src="/student.js"></script>
-
-  <script>
-    // 페이지 레이아웃 재계산
-    function refreshStudentLayout() {
-      const input = document.getElementById("roomCodeInput");
-
-      if (!input) return;
-
-      input.disabled = false;
-      input.readOnly = false;
-
-      // 브라우저가 화면을 다시 계산하도록 요청
-      document.body.style.display = "none";
-
-      requestAnimationFrame(() => {
-        document.body.style.display = "";
-        window.dispatchEvent(new Event("resize"));
-        input.style.visibility = "visible";
-      });
-    }
-
-    // 화면이 처음 열릴 때 실행
-    window.addEventListener("load", refreshStudentLayout);
-
-    // 화면 크기가 바뀔 때도 재계산
-    window.addEventListener("resize", refreshStudentLayout);
-  </script>
+  <script src="/student.js"></script>
 </body>
 </html>
