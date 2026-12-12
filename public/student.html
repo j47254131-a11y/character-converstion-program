@@ -5,102 +5,167 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>학생용 - 인물과 대화하는 교실</title>
   <link rel="stylesheet" href="/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      background: #f5f7fb;
-      color: #303747;
-      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e8f3ff 0%, #fff9e6 100%);
+      color: #2b3a67;
+      font-family: 'Noto Sans KR', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
 
     .student-container {
-      width: min(720px, 94%);
-      margin: 40px auto;
-      padding: 24px;
+      width: min(680px, 100%);
+      margin: 0 auto;
     }
 
+    /* 상단 헤더 */
     .student-header {
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: #ffffff;
+      color: #4f6ef7;
+      font-family: 'Jua', sans-serif;
+      font-size: 16px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 2px solid #bfe0ff;
+      box-shadow: 0 4px 12px rgba(79, 110, 247, 0.12);
+      margin-bottom: 12px;
     }
 
     .student-header h1 {
-      color: #4056a1;
+      margin: 0 0 8px;
+      font-family: 'Jua', sans-serif;
+      font-size: clamp(28px, 5vw, 40px);
+      color: #2b3a67;
     }
 
+    .student-header p {
+      margin: 0;
+      color: #5c6b82;
+      font-size: 16px;
+    }
+
+    /* 메인 입장 카드 */
     .student-card {
-      background: white;
-      padding: 30px;
-      border-radius: 18px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      background: #ffffff;
+      padding: 36px 32px;
+      border-radius: 28px;
+      border: 3px solid #bfe0ff;
+      box-shadow: 0 12px 30px rgba(43, 58, 103, 0.08);
+      text-align: center;
     }
 
+    .student-icon-circle {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #dff0ff;
+      border: 3px solid #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      box-shadow: 0 4px 10px rgba(79, 110, 247, 0.12);
+    }
+
+    .student-card h2 {
+      margin: 0 0 8px;
+      font-family: 'Jua', sans-serif;
+      font-size: 28px;
+      color: #263247;
+    }
+
+    .student-card > p {
+      margin: 0;
+      color: #5c6b82;
+      font-size: 16px;
+    }
+
+    /* 코드 입력 폼 (가로 나란히 배치 유지) */
     .room-form {
       display: flex;
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 26px;
       align-items: stretch;
     }
 
-    /* 학생 방 코드 입력 칸 */
+    /* 6자리 코드 입력칸 */
     #roomCodeInput {
       display: block;
       flex: 1;
       min-width: 0;
       width: auto;
-      height: 70px;
+      height: 72px;
       padding: 12px;
-      border: 2px solid #b8c5e5;
-      border-radius: 12px;
-      background: #ffffff;
-      color: #303747;
-      font-size: 30px;
-      font-weight: bold;
+      border: 3px solid #bfe0ff;
+      border-radius: 18px;
+      background: #f8fbff;
+      color: #2b3a67;
+      font-family: 'Jua', sans-serif;
+      font-size: 34px;
       text-align: center;
-      letter-spacing: 7px;
+      letter-spacing: 8px;
       text-transform: uppercase;
       cursor: text;
-      pointer-events: auto;
-      position: relative;
-      z-index: 1;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     #roomCodeInput:focus {
-      outline: 3px solid #dce5ff;
-      border-color: #5269bd;
+      outline: none;
+      border-color: #4f6ef7;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(79, 110, 247, 0.15);
     }
 
     #roomCodeInput::placeholder {
-      color: #b8bfd0;
-      font-size: 25px;
-      letter-spacing: 5px;
+      color: #b8c7e0;
+      font-size: 28px;
+      letter-spacing: 6px;
     }
 
-    /* 입장하기 버튼: style.css의 width: 100%를 무효화 */
+    /* 입장하기 버튼 */
     #joinRoomButton {
       width: auto;
       flex: 0 0 auto;
       white-space: nowrap;
       padding: 14px 28px;
       border: none;
-      border-radius: 12px;
-      background: #5269bd;
+      border-radius: 18px;
+      background: #4f6ef7;
+      box-shadow: 0 5px 0 #3853d8;
       color: white;
-      font-size: 18px;
-      font-weight: bold;
+      font-family: 'Jua', sans-serif;
+      font-size: 21px;
+      font-weight: normal;
       cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
-    .primary-button {
-      padding: 14px 22px;
-      border: none;
-      border-radius: 9px;
-      background: #5269bd;
-      color: white;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
+    #joinRoomButton:hover {
+      background: #637ff9;
+    }
+
+    #joinRoomButton:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #3853d8;
     }
 
     .primary-button:disabled {
@@ -108,39 +173,90 @@
       cursor: not-allowed;
     }
 
-    .character-info {
-      display: none;
-      margin-top: 25px;
-      padding: 22px;
-      background: #eef3ff;
-      border-radius: 12px;
-    }
-
-    .character-info h2 {
-      color: #4056a1;
-    }
-
+    /* 오류 또는 안내 메시지 */
     .message {
-      margin-top: 15px;
-      color: #c0392b;
+      margin-top: 16px;
+      color: #e11d48;
+      font-weight: 700;
+      font-size: 15px;
       white-space: pre-wrap;
     }
 
+    /* 입장 성공 후 인물 정보 카드 */
+    .character-info {
+      display: none;
+      margin-top: 26px;
+      padding: 26px 22px;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 3px dashed #f59e0b;
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .character-info h2 {
+      margin: 0 0 10px;
+      font-family: 'Jua', sans-serif;
+      font-size: 26px;
+      color: #d97706;
+    }
+
+    .character-info p {
+      margin: 0 0 20px;
+      color: #475569;
+      font-size: 15.5px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    #startChatButton {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 18px;
+      background: #f59e0b;
+      box-shadow: 0 5px 0 #d97706;
+      color: white;
+      font-family: 'Jua', sans-serif;
+      font-size: 21px;
+      font-weight: normal;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    #startChatButton:hover {
+      background: #fbbf24;
+    }
+
+    #startChatButton:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #d97706;
+    }
+
+    /* 하단 첫 화면 버튼 */
     .secondary-link {
       display: inline-block;
       margin-top: 24px;
-      color: #5269bd;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #4f6ef7;
+      font-family: 'Jua', sans-serif;
+      font-size: 16px;
       text-decoration: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
-    @media (max-width: 520px) {
-      .student-container {
-        margin: 15px auto;
-        padding: 15px;
-      }
+    .secondary-link:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
 
+    /* 스마트폰 등 좁은 화면 대응 */
+    @media (max-width: 520px) {
       .student-card {
-        padding: 20px;
+        padding: 26px 18px;
+        border-radius: 22px;
       }
 
       .room-form {
@@ -149,13 +265,13 @@
 
       #roomCodeInput {
         width: 100%;
-        height: 75px;
-        font-size: 32px;
+        height: 70px;
+        font-size: 30px;
       }
 
       #joinRoomButton {
         width: 100%;
-        min-height: 55px;
+        min-height: 56px;
       }
     }
   </style>
@@ -165,14 +281,16 @@
   <main class="student-container">
 
     <header class="student-header">
-      <h1>🧑‍🎓 인물과 대화하는 교실</h1>
+      <div class="header-badge">🧑‍🎓 학생 전용 입장실</div>
+      <h1>인물과 대화하는 교실</h1>
       <p>선생님이 알려 주신 방 코드를 입력해 보세요!</p>
     </header>
 
     <section class="student-card">
 
+      <div class="student-icon-circle">🔑</div>
       <h2>대화방 입장하기</h2>
-      <p>선생님에게 받은 6자리 코드를 입력해 주세요.</p>
+      <p>선생님에게 받은 6자리 비밀 코드를 입력해 주세요.</p>
 
       <form id="joinRoomForm" class="room-form">
 
@@ -196,7 +314,7 @@
           id="joinRoomButton"
           class="primary-button"
         >
-          입장하기
+          입장하기 🚀
         </button>
 
       </form>
@@ -212,7 +330,7 @@
           id="startChatButton"
           class="primary-button"
         >
-          인물과 대화 시작하기
+          인물과 대화 시작하기 💬
         </button>
       </section>
 
