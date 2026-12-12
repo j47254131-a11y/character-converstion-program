@@ -1,238 +1,152 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>인물과 대화하는 교실</title>
-  <link rel="stylesheet" href="/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+const characterNameElement = document.getElementById("characterName");
+const characterIntroductionElement = document.getElementById("characterIntroduction");
+const chatBox = document.getElementById("chatBox");
+const chatForm = document.getElementById("chatForm");
+const messageInput = document.getElementById("messageInput");
+const sendButton = document.getElementById("sendButton");
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+// 이전 화면에서 전달받은 방 정보
+const roomCode = sessionStorage.getItem("currentRoomCode");
+const savedCharacter = sessionStorage.getItem("currentCharacter");
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #e8f3ff 0%, #fff9e6 100%);
-      color: #2b3a67;
-      font-family: 'Noto Sans KR', sans-serif;
-    }
+let character = null;
+let history = [];
 
-    .chat-container {
-      max-width: 820px;
-      margin: 24px auto;
-      padding: 16px;
-    }
+// 방 정보 확인
+if (!roomCode || !savedCharacter) {
+  alert("먼저 선생님이 알려 주신 방 코드로 입장해 주세요.");
+  window.location.href = "/student.html";
+} else {
+  try {
+    character = JSON.parse(savedCharacter);
 
-    /* 상단 인물 소개 카드 */
-    .chat-header {
-      background: #ffffff;
-      padding: 24px 28px;
-      border-radius: 26px;
-      text-align: center;
-      border: 3px solid #ffe39f;
-      box-shadow: 0 10px 25px rgba(43, 58, 103, 0.07);
-      position: relative;
-    }
+    characterNameElement.textContent =
+      character.name + "과(와)의 대화";
 
-    .header-avatar-badge {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      background: #fff3cc;
-      border: 3px solid #ffd166;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.15);
-    }
+    characterIntroductionElement.textContent =
+      character.introduction;
 
-    .chat-header h1 {
-      font-family: 'Jua', sans-serif;
-      font-size: clamp(24px, 4vw, 32px);
-      color: #2b3a67;
-      margin: 0 0 10px;
-    }
+    // 기존 안내 메시지 초기화
+    chatBox.innerHTML = "";
+    addMessage(
+      "안녕하세요! 무엇이든 궁금한 것을 물어보세요.",
+      "model",
+      "안내"
+    );
 
-    .chat-header p {
-      margin: 6px 0;
-      color: #5c6b82;
-      font-size: 14.5px;
-      line-height: 1.6;
-      word-break: keep-all;
-    }
+  } catch (error) {
+    alert("인물 정보를 불러오지 못했습니다.");
+    window.location.href = "/student.html";
+  }
+}
 
-    .chat-guide-pill {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: #eef4ff;
-      color: #4f6ef7;
-      font-family: 'Jua', sans-serif;
-      font-size: 15px;
-    }
+// 채팅 메시지 화면에 표시
+function addMessage(text, role, sender) {
+  const messageElement = document.createElement("div");
 
-    /* 대화창 영역 */
-    .chat-box {
-      height: 460px;
-      overflow-y: auto;
-      background: #ffffff;
-      margin-top: 18px;
-      padding: 22px;
-      border-radius: 26px;
-      border: 3px solid #cfe4ff;
-      box-shadow: 0 10px 25px rgba(43, 58, 103, 0.07);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+  messageElement.classList.add("chat-message");
 
-    /* 캐릭터 + 말풍선 한 줄 묶음 */
-    .message-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      width: 100%;
-    }
+  if (role === "user") {
+    messageElement.classList.add("student-message");
+  } else {
+    messageElement.classList.add("character-message");
+  }
 
-    .message-row.student-row {
-      flex-direction: row-reverse;
-    }
+  const senderElement = document.createElement("div");
+  senderElement.classList.add("message-sender");
+  senderElement.textContent = sender;
 
-    /* 말풍선 앞 동그라미 캐릭터 아바타 */
-    .msg-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-      margin-top: 2px;
-    }
+  const contentElement = document.createElement("div");
+  contentElement.textContent = text;
 
-    .character-row .msg-avatar {
-      background: #fff3cc;
-      border: 2.5px solid #ffd166;
-    }
+  messageElement.appendChild(senderElement);
+  messageElement.appendChild(contentElement);
 
-    .student-row .msg-avatar {
-      background: #dff0ff;
-      border: 2.5px solid #7cc0ff;
-    }
+  chatBox.appendChild(messageElement);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
 
-    /* 말풍선 본체 */
-    .chat-message {
-      max-width: 76%;
-      padding: 14px 18px;
-      border-radius: 22px;
-      line-height: 1.65;
-      font-size: 15.5px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-    }
+// AI 답변 요청
+async function requestAI(message) {
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      roomCode,
+      message,
+      history
+    })
+  });
 
-    .character-message {
-      align-self: flex-start;
-      background: #f3f7ff;
-      border: 2px solid #dbe7ff;
-      color: #263247;
-      border-top-left-radius: 6px; /* 말풍선 꼬리 느낌 */
-    }
+  const result = await response.json();
 
-    .student-message {
-      align-self: flex-end;
-      background: #4f6ef7;
-      color: #ffffff;
-      border-top-right-radius: 6px; /* 말풍선 꼬리 느낌 */
-    }
+  if (!response.ok) {
+    throw new Error(
+      result.error || "답변을 받아오지 못했습니다."
+    );
+  }
 
-    .message-sender {
-      font-family: 'Jua', sans-serif;
-      font-size: 14px;
-      margin-bottom: 5px;
-      letter-spacing: 0.3px;
-    }
+  return result.reply;
+}
 
-    .character-message .message-sender {
-      color: #4f6ef7;
-    }
+// 질문 전송
+chatForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
 
-    .student-message .message-sender {
-      color: #dbe7ff;
-      text-align: right;
-    }
+  const message = messageInput.value.trim();
 
-    /* 하단 질문 입력창 */
-    .chat-form {
-      display: flex;
-      gap: 12px;
-      margin-top: 16px;
-      background: #ffffff;
-      padding: 14px;
-      border-radius: 22px;
-      border: 3px solid #cfe4ff;
-      box-shadow: 0 8px 20px rgba(43, 58, 103, 0.06);
-      align-items: center;
-    }
+  if (!message) return;
 
-    .chat-form textarea {
-      flex: 1;
-      min-width: 0;
-      min-height: 54px;
-      max-height: 120px;
-      resize: none;
-      padding: 14px 16px;
-      border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      font-size: 15.5px;
-      font-family: inherit;
-      background: #f8fafc;
-    }
+  if (message.length > 2000) {
+    alert("질문은 2,000자 이내로 입력해 주세요.");
+    return;
+  }
 
-    .chat-form textarea:focus {
-      outline: none;
-      border-color: #4f6ef7;
-      background: #ffffff;
-    }
+  if (!roomCode || !character) {
+    alert("대화방 정보를 확인할 수 없습니다.");
+    return;
+  }
 
-    .send-button {
-      width: auto !important;
-      flex-shrink: 0;
-      padding: 15px 24px;
-      border: none;
-      border-radius: 16px;
-      background: #f59e0b;
-      box-shadow: 0 4px 0 #d97706;
-      color: white;
-      font-family: 'Jua', sans-serif;
-      font-size: 19px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.1s ease;
-    }
+  sendButton.disabled = true;
+  sendButton.textContent = "답변 중...";
+  messageInput.disabled = true;
 
-    .send-button:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #d97706;
-    }
+  // 학생 질문 표시
+  addMessage(message, "user", "나");
 
-    .send-button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+  // AI 요청 전 입력창 비우기
+  messageInput.value = "";
 
-    .chat-notice {
-      text-align: center;
-      color: #64748b;
-      font-family: 'Jua', sans-serif;
-      font-size: 15px;
-      margin-
+  try {
+    const reply = await requestAI(message);
+
+    // AI 답변 표시
+    addMessage(reply, "model", character.name);
+
+    // 다음 대화를 위한 기록 저장
+    history.push(
+      { role: "user", text: message },
+      { role: "model", text: reply }
+    );
+
+    // 최근 대화 10개까지만 유지
+    history = history.slice(-10);
+
+  } catch (error) {
+    console.error("Chat error:", error);
+
+    addMessage(
+      "미안해요. 지금은 답변을 만들기 어려워요. 잠시 후 다시 질문해 주세요.",
+      "model",
+      character.name
+    );
+
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "보내기";
+    messageInput.disabled = false;
+    messageInput.focus();
+  }
+});
