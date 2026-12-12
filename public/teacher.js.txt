@@ -1,0 +1,74 @@
+
+const form = document.getElementById("characterForm");
+const createButton = document.getElementById("createButton");
+const statusMessage = document.getElementById("statusMessage");
+const resultSection = document.getElementById("resultSection");
+const roomCodeElement = document.getElementById("roomCode");
+const copyButton = document.getElementById("copyButton");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const character = {
+    name: document.getElementById("characterName").value.trim(),
+    type: document.getElementById("characterType").value,
+    background: document.getElementById("background").value.trim(),
+    introduction: document.getElementById("introduction").value.trim(),
+    personality: document.getElementById("personality").value.trim(),
+    speakingStyle: document.getElementById("speakingStyle").value.trim(),
+    studentGrade: document.getElementById("studentGrade").value,
+    learningGoal: document.getElementById("learningGoal").value.trim(),
+    cautions: document.getElementById("cautions").value.trim(),
+    firstQuestion: document.getElementById("firstQuestion").value.trim()
+  };
+
+  createButton.disabled = true;
+  createButton.textContent = "대화방을 만들고 있어요...";
+  statusMessage.textContent = "";
+  resultSection.classList.add("hidden");
+
+  try {
+    const response = await fetch("/api/create-room", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ character })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "대화방 생성에 실패했습니다.");
+    }
+
+    roomCodeElement.textContent = data.roomCode;
+    resultSection.classList.remove("hidden");
+    statusMessage.textContent = "대화방이 성공적으로 생성되었습니다.";
+
+    resultSection.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  } catch (error) {
+    statusMessage.textContent = error.message;
+  } finally {
+    createButton.disabled = false;
+    createButton.textContent = "대화방 만들기";
+  }
+});
+
+copyButton.addEventListener("click", async () => {
+  const code = roomCodeElement.textContent;
+
+  try {
+    await navigator.clipboard.writeText(code);
+    copyButton.textContent = "복사 완료!";
+    setTimeout(() => {
+      copyButton.textContent = "방 코드 복사하기";
+    }, 2000);
+  } catch {
+    copyButton.textContent = "복사에 실패했습니다.";
+  }
+});
