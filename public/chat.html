@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>인물과 대화하는 교실</title>
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #303747;
+      font-family: Arial, sans-serif;
+    }
+
+    .chat-container {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .chat-header {
+      background: white;
+      padding: 22px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    }
+
+    .chat-header h1 {
+      color: #4056a1;
+      margin-bottom: 8px;
+    }
+
+    .chat-header p {
+      margin: 5px 0;
+      color: #68738a;
+    }
+
+    .chat-box {
+      height: 480px;
+      overflow-y: auto;
+      background: white;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .chat-message {
+      max-width: 80%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .character-message {
+      align-self: flex-start;
+      background: #eef3ff;
+      color: #303747;
+    }
+
+    .student-message {
+      align-self: flex-end;
+      background: #5269bd;
+      color: white;
+    }
+
+    .message-sender {
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      opacity: 0.8;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      background: white;
+      padding: 15px;
+      border-radius: 14px;
+    }
+
+    .chat-form textarea {
+      flex: 1;
+      min-width: 0;
+      min-height: 55px;
+      max-height: 120px;
+      resize: vertical;
+      padding: 12px;
+      border: 1px solid #d8deea;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    .send-button {
+      align-self: flex-end;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 10px;
+      background: #5269bd;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .send-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .chat-notice {
+      text-align: center;
+      color: #778198;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #5269bd;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .chat-container {
+        margin: 10px auto;
+        padding: 12px;
+      }
+
+      .chat-box {
+        height: 55vh;
+        padding: 14px;
+      }
+
+      .chat-message {
+        max-width: 90%;
+      }
+
+      .chat-form {
+        padding: 10px;
+      }
+
+      .send-button {
+        padding: 12px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="chat-container">
+
+    <header class="chat-header">
+      <h1 id="characterName">인물과 대화하기</h1>
+      <p id="characterIntroduction"></p>
+      <p>궁금한 것을 자유롭게 질문해 보세요!</p>
+    </header>
+
+    <section
+      id="chatBox"
+      class="chat-box"
+      aria-live="polite"
+      aria-label="대화 내용"
+    >
+      <div class="chat-message character-message">
+        <div class="message-sender">안내</div>
+        안녕하세요! 무엇이든 궁금한 것을 물어보세요.
+      </div>
+    </section>
+
+    <form id="chatForm" class="chat-form">
+      <textarea
+        id="messageInput"
+        placeholder="질문을 입력해 보세요."
+        maxlength="2000"
+        required
+      ></textarea>
+
+      <button
+        type="submit"
+        id="sendButton"
+        class="send-button"
+      >
+        보내기
+      </button>
+    </form>
+
+    <p class="chat-notice">
+      서로 존중하는 마음으로 대화해요.
+    </p>
+
+    <a href="/student.html" class="back-link">
+      ← 학생용 화면으로 돌아가기
+    </a>
+
+  </main>
+
+  <script src="/chat.js"></script>
+</body>
+</html>
