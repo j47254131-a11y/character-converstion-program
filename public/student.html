@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학생용 - 인물과 대화하는 교실</title>
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #303747;
+      font-family: Arial, sans-serif;
+    }
+
+    .student-container {
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 24px;
+    }
+
+    .student-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .student-header h1 {
+      color: #4056a1;
+    }
+
+    .student-card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .room-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .room-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid #d8deea;
+      border-radius: 9px;
+      font-size: 20px;
+      text-align: center;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .primary-button {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 9px;
+      background: #5269bd;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .primary-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .character-info {
+      display: none;
+      margin-top: 25px;
+      padding: 22px;
+      background: #eef3ff;
+      border-radius: 12px;
+    }
+
+    .character-info h2 {
+      color: #4056a1;
+    }
+
+    .message {
+      margin-top: 15px;
+      color: #c0392b;
+      white-space: pre-wrap;
+    }
+
+    .secondary-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: #5269bd;
+      text-decoration: none;
+    }
+
+    @media (max-width: 520px) {
+      .student-container {
+        margin: 15px auto;
+        padding: 15px;
+      }
+
+      .student-card {
+        padding: 20px;
+      }
+
+      .room-form {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="student-container">
+
+    <header class="student-header">
+      <h1>🧑‍🎓 인물과 대화하는 교실</h1>
+      <p>선생님이 알려 주신 방 코드를 입력해 보세요!</p>
+    </header>
+
+    <section class="student-card">
+
+      <h2>대화방 입장하기</h2>
+      <p>선생님에게 받은 6자리 코드를 입력해 주세요.</p>
+
+      <form id="joinRoomForm" class="room-form">
+        <input
+          type="text"
+          id="roomCodeInput"
+          placeholder="ABC123"
+          maxlength="6"
+          minlength="6"
+          pattern="[A-HJ-NP-Z2-9]{6}"
+          autocomplete="off"
+          required
+          aria-label="대화방 코드"
+        >
+
+        <button
+          type="submit"
+          id="joinRoomButton"
+          class="primary-button"
+        >
+          입장하기
+        </button>
+      </form>
+
+      <p id="message" class="message" role="alert"></p>
+
+      <section id="characterInfo" class="character-info">
+        <h2 id="characterName"></h2>
+        <p id="characterIntroduction"></p>
+        <button
+          type="button"
+          id="startChatButton"
+          class="primary-button"
+        >
+          인물과 대화 시작하기
+        </button>
+      </section>
+
+    </section>
+
+    <div style="text-align:center;">
+      <a href="/index.html" class="secondary-link">← 첫 화면으로 돌아가기</a>
+    </div>
+
+  </main>
+
+  <script src="/student.js"></script>
+</body>
+</html>
