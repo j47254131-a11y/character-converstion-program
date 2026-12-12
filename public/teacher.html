@@ -4,36 +4,263 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>인물과 대화하는 교실</title>
+  <title>교사용 - 인물과 대화하는 교실</title>
   <link rel="stylesheet" href="/style.css">
+
+  <style>
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #303747;
+      font-family: Arial, sans-serif;
+    }
+
+    .teacher-container {
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 24px;
+    }
+
+    .teacher-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .teacher-header h1 {
+      margin-bottom: 10px;
+      color: #4056a1;
+    }
+
+    .teacher-card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border: 1px solid #d8deea;
+      border-radius: 9px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .form-group textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .help-text {
+      color: #778198;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .primary-button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #5269bd;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .primary-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-message {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 9px;
+      display: none;
+      white-space: pre-wrap;
+    }
+
+    .room-result {
+      display: none;
+      margin-top: 24px;
+      padding: 22px;
+      background: #eef3ff;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .room-code {
+      font-size: 34px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      color: #4056a1;
+      margin: 15px 0;
+    }
+
+    .secondary-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: #5269bd;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .teacher-container {
+        margin: 15px auto;
+        padding: 15px;
+      }
+
+      .teacher-card {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <main class="container">
-    <section class="hero">
-      <div class="hero-icon">💬</div>
-      <h1>인물과 대화하는 교실</h1>
-      <p>과거와 현재의 인물들을 만나 이야기를 나누어 보세요!</p>
+  <main class="teacher-container">
+
+    <header class="teacher-header">
+      <h1>👩‍🏫 인물과 대화하는 교실</h1>
+      <p>학생들이 만날 인물을 설정하고 대화방을 만들어 보세요.</p>
+    </header>
+
+    <section class="teacher-card">
+
+      <h2>새로운 인물 설정</h2>
+      <p>학생들이 대화할 인물의 정보를 입력해 주세요.</p>
+
+      <form id="characterForm">
+
+        <div class="form-group">
+          <label for="characterName">인물 이름 *</label>
+          <input
+            type="text"
+            id="characterName"
+            placeholder="예: 세종대왕"
+            required
+            maxlength="100"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="characterType">인물 유형 *</label>
+          <select id="characterType" required>
+            <option value="">선택해 주세요.</option>
+            <option value="역사적 인물">역사적 인물</option>
+            <option value="책 속 인물">책 속 인물</option>
+            <option value="위인">위인</option>
+            <option value="과학자">과학자</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="characterIntroduction">인물 소개 *</label>
+          <textarea
+            id="characterIntroduction"
+            placeholder="인물의 생애와 주요 업적 등을 입력해 주세요."
+            required
+            maxlength="3000"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="characterPersonality">인물의 성격 *</label>
+          <textarea
+            id="characterPersonality"
+            placeholder="예: 백성을 사랑하고 지혜로우며 호기심이 많음."
+            required
+            maxlength="2000"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="characterSpeakingStyle">인물의 말투 *</label>
+          <textarea
+            id="characterSpeakingStyle"
+            placeholder="예: 친절하고 차분하게 설명하며 학생에게 질문도 함."
+            required
+            maxlength="2000"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="characterStudentGrade">대상 학년 *</label>
+          <select id="characterStudentGrade" required>
+            <option value="">선택해 주세요.</option>
+            <option value="초등학교 1학년">초등학교 1학년</option>
+            <option value="초등학교 2학년">초등학교 2학년</option>
+            <option value="초등학교 3학년">초등학교 3학년</option>
+            <option value="초등학교 4학년">초등학교 4학년</option>
+            <option value="초등학교 5학년">초등학교 5학년</option>
+            <option value="초등학교 6학년">초등학교 6학년</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="characterLearningGoal">학습 목표 *</label>
+          <textarea
+            id="characterLearningGoal"
+            placeholder="예: 세종대왕과의 대화를 통해 훈민정음 창제의 목적을 이해한다."
+            required
+            maxlength="2000"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          id="createRoomButton"
+          class="primary-button"
+        >
+          대화방 만들기
+        </button>
+
+      </form>
+
+      <div id="statusMessage" class="status-message"></div>
+
+      <section id="roomResult" class="room-result">
+        <h3>🎉 대화방이 만들어졌어요!</h3>
+        <p>학생들에게 아래 방 코드를 알려 주세요.</p>
+
+        <div id="roomCode" class="room-code"></div>
+
+        <button
+          type="button"
+          id="copyRoomCodeButton"
+          class="primary-button"
+        >
+          방 코드 복사하기
+        </button>
+      </section>
+
     </section>
 
-    <section class="choice-container">
-      <a href="/teacher.html" class="choice-card">
-        <div class="choice-icon">👩‍🏫</div>
-        <h2>교사용</h2>
-        <p>대화할 인물을 설정하고<br>새로운 대화방을 만들어 보세요.</p>
-        <span class="choice-button">교사용 화면으로 이동 →</span>
-      </a>
+    <div style="text-align:center;">
+      <a href="/index.html" class="secondary-link">← 첫 화면으로 돌아가기</a>
+      <br>
+      <a href="/student.html" class="secondary-link">학생용 화면 열기 →</a>
+    </div>
 
-      <a href="/student.html" class="choice-card">
-        <div class="choice-icon">🧑‍🎓</div>
-        <h2>학생용</h2>
-        <p>선생님이 알려 주신 방 코드를 입력하고<br>인물과 대화를 시작해 보세요.</p>
-        <span class="choice-button">학생용 화면으로 이동 →</span>
-      </a>
-    </section>
-
-    <footer>
-      <p>인물과 대화하며 배우는 즐거운 교실</p>
-    </footer>
   </main>
+
+  <script src="/teacher.js"></script>
 </body>
 </html>
