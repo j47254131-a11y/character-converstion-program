@@ -205,14 +205,33 @@
 
   </main>
 
-  <script src="/student.js"></script>
+    <script src="/student.js"></script>
 
   <script>
-    // 방 코드 입력 칸 활성화
-    const roomCodeInput = document.getElementById("roomCodeInput");
+    // 페이지 레이아웃 재계산
+    function refreshStudentLayout() {
+      const input = document.getElementById("roomCodeInput");
 
-    roomCodeInput.disabled = false;
-    roomCodeInput.readOnly = false;
+      if (!input) return;
+
+      input.disabled = false;
+      input.readOnly = false;
+
+      // 브라우저가 화면을 다시 계산하도록 요청
+      document.body.style.display = "none";
+
+      requestAnimationFrame(() => {
+        document.body.style.display = "";
+        window.dispatchEvent(new Event("resize"));
+        input.style.visibility = "visible";
+      });
+    }
+
+    // 화면이 처음 열릴 때 실행
+    window.addEventListener("load", refreshStudentLayout);
+
+    // 화면 크기가 바뀔 때도 재계산
+    window.addEventListener("resize", refreshStudentLayout);
   </script>
 </body>
 </html>
