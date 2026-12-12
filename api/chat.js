@@ -56,7 +56,7 @@ module.exports = async function handler(req, res) {
 
     // Gemini 환경변수 확인
     const apiKey = process.env.GEMINI_API_KEY;
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
     if (!apiKey) {
       throw new Error("GEMINI_API_KEY가 설정되지 않았습니다.");
