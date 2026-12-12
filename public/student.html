@@ -78,16 +78,20 @@
       letter-spacing: 5px;
     }
 
-    .primary-button {
-      padding: 14px 22px;
+        .primary-button {
+      width: auto;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 14px 28px;
       border: none;
-      border-radius: 9px;
+      border-radius: 12px;
       background: #5269bd;
       color: white;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: bold;
       cursor: pointer;
     }
+
 
     .primary-button:disabled {
       opacity: 0.6;
@@ -138,9 +142,11 @@
         font-size: 32px;
       }
 
-      .primary-button {
+           .primary-button {
+        width: 100%;
         min-height: 55px;
       }
+
     }
   </style>
 </head>
