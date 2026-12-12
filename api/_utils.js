@@ -1,35 +1,61 @@
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_SERVICE_ROLE_KEY =
-  process.env.SUPABASE_SERVICE_ROLE_KEY;
+const SUPABASE_PUBLISHABLE_KEY =
+  process.env.SUPABASE_PUBLISHABLE_KEY;
 
-async function supabaseRequest(path, options = {}) {
-  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+// Supabase 연결 설정 확인
+function getSupabaseConfig() {
+  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
     throw new Error("Supabase 환경변수가 설정되지 않았습니다.");
   }
 
+  return {
+    url: SUPABASE_URL.replace(/\/+$/, ""),
+    key: SUPABASE_PUBLISHABLE_KEY,
+  };
+}
+
+// Supabase REST API 요청
+async function supabaseFetch(path, options = {}) {
+  const config = getSupabaseConfig();
+
   const response = await fetch(
-    `${SUPABASE_URL}/rest/v1/${path}`,
+    `${config.url}/rest/v1/${path}`,
     {
       ...options,
       headers: {
-        "apikey": SUPABASE_SERVICE_ROLE_KEY,
-        "Authorization": `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+        apikey: config.key,
+        Authorization: `Bearer ${config.key}`,
         "Content-Type": "application/json",
-        "Prefer": options.prefer || "return=representation",
-        ...options.headers
-      }
+        ...options.headers,
+      },
     }
   );
 
-  const result = await response.json().catch(() => null);
+  const responseText = await response.text();
 
-  if (!response.ok) {
-    console.error("Supabase error:", result);
-    throw new Error("데이터베이스 요청에 실패했습니다.");
+  let data = null;
+
+  try {
+    data = responseText ? JSON.parse(responseText) : null;
+  } catch {
+    data = responseText;
   }
 
-  return result;
+  if (!response.ok) {
+    throw new Error(
+      `Supabase 요청 실패 (${response.status}): ${
+        typeof data === "string"
+          ? data
+          : JSON.stringify(data)
+      }`
+    );
+  }
+
+  return data;
 }
 
-module.exports = { supabaseRequest };
+module.exports = {
+  getSupabaseConfig,
+  supabaseFetch,
+};
