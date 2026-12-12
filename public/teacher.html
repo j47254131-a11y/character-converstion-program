@@ -4,118 +4,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>인물과 대화하기 | 교사용</title>
+  <title>인물과 대화하는 교실</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <main class="container">
-    <header class="page-header">
-      <a class="back-link" href="/">← 처음으로</a>
-      <p class="eyebrow">TEACHER MODE</p>
-      <h1>인물 대화방 만들기</h1>
-      <p class="subtitle">
-        학생들이 만나게 될 인물을 설정해 주세요.
-      </p>
-    </header>
-
-    <form id="characterForm">
-      <section class="form-section">
-        <h2>01. 인물 기본 정보</h2>
-
-        <label for="characterName">인물 이름 *</label>
-        <input id="characterName" name="characterName"
-          placeholder="예: 세종대왕" required maxlength="50">
-
-        <label for="characterType">인물 유형 *</label>
-        <select id="characterType" name="characterType" required>
-          <option value="">선택해 주세요</option>
-          <option value="역사적 인물">역사적 인물</option>
-          <option value="책 속 등장인물">책 속 등장인물</option>
-          <option value="과학자">과학자</option>
-          <option value="예술가">예술가</option>
-          <option value="기타">기타</option>
-        </select>
-
-        <label for="background">시대 또는 작품 배경</label>
-        <input id="background" name="background"
-          placeholder="예: 조선 시대, 훈민정음 창제 무렵">
-
-        <label for="introduction">인물 소개 및 참고 정보 *</label>
-        <textarea id="introduction" name="introduction"
-          rows="5" required
-          placeholder="인물의 생애, 주요 업적, 작품 속 상황 등 대화에 필요한 정보를 입력해 주세요."></textarea>
-      </section>
-
-      <section class="form-section">
-        <h2>02. 인물의 성격과 말투</h2>
-
-        <label for="personality">성격 *</label>
-        <textarea id="personality" name="personality"
-          rows="3" required
-          placeholder="예: 지혜롭고 백성을 아끼며 신중한 성격"></textarea>
-
-        <label for="speakingStyle">말투 *</label>
-        <textarea id="speakingStyle" name="speakingStyle"
-          rows="3" required
-          placeholder="예: 초등학생이 이해하기 쉬운 친절하고 차분한 말투"></textarea>
-      </section>
-
-      <section class="form-section">
-        <h2>03. 수업 설정</h2>
-
-        <label for="studentGrade">학생 학년 *</label>
-        <select id="studentGrade" name="studentGrade" required>
-          <option value="">선택해 주세요</option>
-          <option value="초등학교 1학년">초등학교 1학년</option>
-          <option value="초등학교 2학년">초등학교 2학년</option>
-          <option value="초등학교 3학년">초등학교 3학년</option>
-          <option value="초등학교 4학년">초등학교 4학년</option>
-          <option value="초등학교 5학년">초등학교 5학년</option>
-          <option value="초등학교 6학년">초등학교 6학년</option>
-        </select>
-
-        <label for="learningGoal">학습 목표 *</label>
-        <textarea id="learningGoal" name="learningGoal"
-          rows="3" required
-          placeholder="예: 세종대왕과의 대화를 통해 훈민정음 창제의 목적과 의의를 이해한다."></textarea>
-
-        <label for="cautions">대화 시 주의 사항</label>
-        <textarea id="cautions" name="cautions"
-          rows="3"
-          placeholder="예: 역사적 사실과 상상한 내용을 구분해서 설명할 것. 어려운 한자어는 사용하지 않을 것."></textarea>
-
-        <label for="firstQuestion">대화 시작 질문</label>
-        <textarea id="firstQuestion" name="firstQuestion"
-          rows="2"
-          placeholder="예: 안녕하세요! 저는 세종대왕입니다. 무엇이 궁금한가요?"></textarea>
-      </section>
-
-      <button id="createButton" type="submit" class="primary-button">
-        대화방 만들기
-      </button>
-      <p id="statusMessage" class="status-message" role="status"></p>
-    </form>
-
-    <section id="resultSection" class="result-section hidden">
-      <p class="eyebrow">ROOM CREATED</p>
-      <h2>대화방이 만들어졌어요!</h2>
-      <p>학생들에게 아래 방 코드를 알려 주세요.</p>
-
-      <div class="room-code" id="roomCode">------</div>
-
-      <button type="button" id="copyButton" class="secondary-button">
-        방 코드 복사하기
-      </button>
-
-      <p class="student-link">
-        학생용 화면 주소<br>
-        <a href="/student.html" target="_blank">
-          학생용 대화방 열기
-        </a>
-      </p>
+    <section class="hero">
+      <div class="hero-icon">💬</div>
+      <h1>인물과 대화하는 교실</h1>
+      <p>과거와 현재의 인물들을 만나 이야기를 나누어 보세요!</p>
     </section>
-  </main>
 
-  <script src="/teacher.js"></script>
+    <section class="choice-container">
+      <a href="/teacher.html" class="choice-card">
+        <div class="choice-icon">👩‍🏫</div>
+        <h2>교사용</h2>
+        <p>대화할 인물을 설정하고<br>새로운 대화방을 만들어 보세요.</p>
+        <span class="choice-button">교사용 화면으로 이동 →</span>
+      </a>
+
+      <a href="/student.html" class="choice-card">
+        <div class="choice-icon">🧑‍🎓</div>
+        <h2>학생용</h2>
+        <p>선생님이 알려 주신 방 코드를 입력하고<br>인물과 대화를 시작해 보세요.</p>
+        <span class="choice-button">학생용 화면으로 이동 →</span>
+      </a>
+    </section>
+
+    <footer>
+      <p>인물과 대화하며 배우는 즐거운 교실</p>
+    </footer>
+  </main>
 </body>
 </html>
